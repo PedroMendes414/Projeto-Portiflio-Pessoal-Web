@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Cadastro de Artigos QA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="center-card" style="align-items: flex-start;">
+    <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Logo QA" class="logo">
+    <h1 class="title">Sistema de Artigos QA</h1>
+    <div class="subtitle">Compartilhe conhecimento em Qualidade de Software</div>
+    <% if (error) { %>
+      <div class="notification is-danger"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/login" class="box" style="box-shadow:none;background:transparent;padding:0;width:100%;text-align:left;">
+      <div class="field">
+        <label class="label">Usuário</label>
+        <div class="control has-icons-left" style="justify-content: flex-start;">
+          <input class="input bulma-input" type="text" name="username" placeholder="Digite seu nome de usuário" required style="text-align:left;width:100%;">
+          <span class="icon is-small is-left">
+            <i class="fas fa-user"></i>
+          </span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Senha</label>
+        <div class="control has-icons-left" style="justify-content: flex-start;">
+          <input class="input bulma-input" type="password" name="password" placeholder="Digite sua senha" required style="text-align:left;width:100%;">
+          <span class="icon is-small is-left">
+            <i class="fas fa-lock"></i>
+          </span>
+        </div>
+      </div>
+      <div class="field is-grouped is-grouped-centered" style="margin-top:1.2rem;">
+        <div class="control">
+          <button class="button bulma-btn bulma-btn-primary" type="submit">
+            <span>Entrar</span>
+          </button>
+        </div>
+        <div class="control">
+          <a class="button bulma-btn" href="/register">Registrar</a>
+        </div>
+      </div>
+    </form>
+    <div class="types">
+      <b>Tipos de usuário:</b><br>
+      <span class="admin">Admin</span>: Gerencia todos os artigos<br>
+      <span class="normal">Normal</span>: Gerencia apenas seus próprios artigos
+    </div>
+  </div>
+  <script src="https://kit.fontawesome.com/7e7e5e5e5e.js" crossorigin="anonymous"></script>
+</body>
+</html>

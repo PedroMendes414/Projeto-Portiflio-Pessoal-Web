@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Artigos QA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="table-container">
+    <div class="articles-header">
+      <div class="articles-title">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Logo QA" class="logo" style="width:48px;">
+        Artigos QA
+      </div>
+      <div class="articles-actions">
+        <form method="GET" action="/articles/search" style="display:flex;align-items:center;">
+          <input class="articles-search" type="text" name="q" placeholder="Buscar por título...">
+          <button class="button bulma-btn bulma-btn-primary" type="submit">Buscar</button>
+        </form>
+        <a href="/articles/new" class="button bulma-btn bulma-btn-primary">Cadastrar novo artigo</a>
+        <a href="/logout" class="button bulma-btn">Sair</a>
+      </div>
+    </div>
+    <% if (error) { %>
+      <div class="notification is-danger" style="max-width:1200px;margin:0 auto 1rem auto;"> <%= error %> </div>
+    <% } %>
+    <table class="articles-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Conteúdo</th>
+          <th>Autor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (articles.length === 0) { %>
+          <tr><td colspan="5" style="text-align:center;color:#b0b0b5;">Nenhum artigo cadastrado.</td></tr>
+        <% } else { %>
+          <% articles.forEach(function(article) { %>
+            <tr>
+              <td><%= article.id %></td>
+              <td><%= article.title %></td>
+              <td><%= article.content %></td>
+              <td><%= article.authorId %></td>
+              <td>
+                <form method="POST" action="/articles/<%= article.id %>/delete" style="display:inline;">
+                  <button class="remove-btn" type="submit">Remover</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Novo Artigo - Artigos QA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="center-card" style="align-items: flex-start;">
+    <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Logo QA" class="logo">
+    <h1 class="title">Cadastrar Novo Artigo</h1>
+    <div class="subtitle">Preencha os campos para publicar seu artigo QA</div>
+    <% if (error) { %>
+      <div class="notification is-danger"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/articles" class="box" style="box-shadow:none;background:transparent;padding:0;width:100%;text-align:left;">
+      <div class="field">
+        <label class="label">Título</label>
+        <div class="control has-icons-left" style="justify-content: flex-start;">
+          <input class="input bulma-input" type="text" name="title" placeholder="Digite o título do artigo" required style="text-align:left;width:100%;">
+          <span class="icon is-small is-left">
+            <i class="fas fa-heading"></i>
+          </span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Conteúdo</label>
+        <div class="control has-icons-left" style="justify-content: flex-start;">
+          <textarea class="textarea bulma-input" name="content" placeholder="Digite o conteúdo do artigo" required style="text-align:left;width:100%;"></textarea>
+          <span class="icon is-small is-left">
+            <i class="fas fa-align-left"></i>
+          </span>
+        </div>
+      </div>
+      <div class="field is-grouped is-grouped-centered" style="margin-top:1.2rem;">
+        <div class="control">
+          <button class="button bulma-btn bulma-btn-primary" type="submit">Cadastrar</button>
+        </div>
+        <div class="control">
+          <a class="button bulma-btn" href="/articles">Voltar</a>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script src="https://kit.fontawesome.com/7e7e5e5e5e.js" crossorigin="anonymous"></script>
+</body>
+</html>
