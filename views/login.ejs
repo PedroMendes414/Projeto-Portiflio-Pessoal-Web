@@ -2,6 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Cadastro de Artigos QA</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -12,35 +13,39 @@
     <h1 class="title">Sistema de Artigos QA</h1>
     <div class="subtitle">Compartilhe conhecimento em Qualidade de Software</div>
     <% if (error) { %>
-      <div class="notification is-danger"><%= error %></div>
+      <div class="notification is-danger" style="width:100%;"><%= error %></div>
     <% } %>
     <form method="POST" action="/login" class="box" style="box-shadow:none;background:transparent;padding:0;width:100%;text-align:left;">
       <div class="field">
-        <label class="label">Usuário</label>
-        <div class="control has-icons-left" style="justify-content: flex-start;">
-          <input class="input bulma-input" type="text" name="username" placeholder="Digite seu nome de usuário" required style="text-align:left;width:100%;">
-          <span class="icon is-small is-left">
-            <i class="fas fa-user"></i>
-          </span>
+        <label class="label">
+          <i class="fas fa-user" style="margin-right:0.5rem;"></i>
+          Usuário
+        </label>
+        <div class="control">
+          <input class="input bulma-input" type="text" name="username" placeholder="Digite seu nome de usuário" required style="text-align:left;width:100%;" autocomplete="username">
         </div>
       </div>
       <div class="field">
-        <label class="label">Senha</label>
-        <div class="control has-icons-left" style="justify-content: flex-start;">
-          <input class="input bulma-input" type="password" name="password" placeholder="Digite sua senha" required style="text-align:left;width:100%;">
-          <span class="icon is-small is-left">
-            <i class="fas fa-lock"></i>
-          </span>
+        <label class="label">
+          <i class="fas fa-lock" style="margin-right:0.5rem;"></i>
+          Senha
+        </label>
+        <div class="control">
+          <input class="input bulma-input" type="password" name="password" placeholder="Digite sua senha" required style="text-align:left;width:100%;" autocomplete="current-password">
         </div>
       </div>
-      <div class="field is-grouped is-grouped-centered" style="margin-top:1.2rem;">
-        <div class="control">
-          <button class="button bulma-btn bulma-btn-primary" type="submit">
+      <div class="field is-grouped" style="margin-top:1.5rem;gap:0.75rem;display:flex;flex-wrap:wrap;">
+        <div class="control" style="flex:1;min-width:120px;">
+          <button class="button bulma-btn bulma-btn-primary" type="submit" style="width:100%;">
+            <i class="fas fa-sign-in-alt"></i>
             <span>Entrar</span>
           </button>
         </div>
-        <div class="control">
-          <a class="button bulma-btn" href="/register">Registrar</a>
+        <div class="control" style="flex:1;min-width:120px;">
+          <a class="button bulma-btn" href="/register" style="width:100%;display:inline-flex;justify-content:center;">
+            <i class="fas fa-user-plus"></i>
+            Registrar
+          </a>
         </div>
       </div>
     </form>
@@ -50,6 +55,6 @@
       <span class="normal">Normal</span>: Gerencia apenas seus próprios artigos
     </div>
   </div>
-  <script src="https://kit.fontawesome.com/7e7e5e5e5e.js" crossorigin="anonymous"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>

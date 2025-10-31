@@ -2,6 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artigos QA</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -10,51 +11,158 @@
   <div class="table-container">
     <div class="articles-header">
       <div class="articles-title">
-        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Logo QA" class="logo" style="width:48px;">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Logo QA" class="logo" style="width:48px;height:48px;">
         Artigos QA
       </div>
       <div class="articles-actions">
-        <form method="GET" action="/articles/search" style="display:flex;align-items:center;">
-          <input class="articles-search" type="text" name="q" placeholder="Buscar por título...">
-          <button class="button bulma-btn bulma-btn-primary" type="submit">Buscar</button>
+        <form method="GET" action="/articles/search" style="display:flex;align-items:center;gap:0.5rem;">
+          <input class="articles-search" type="text" name="q" placeholder="Buscar por título..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+          <button class="button bulma-btn bulma-btn-primary" type="submit">
+            <i class="fas fa-search"></i>
+            Buscar
+          </button>
         </form>
-        <a href="/articles/new" class="button bulma-btn bulma-btn-primary">Cadastrar novo artigo</a>
-        <a href="/logout" class="button bulma-btn">Sair</a>
+        <a href="/articles/new" class="button bulma-btn bulma-btn-primary">
+          <i class="fas fa-plus"></i>
+          Novo Artigo
+        </a>
+        <a href="/logout" class="button bulma-btn">
+          <i class="fas fa-sign-out-alt"></i>
+          Sair
+        </a>
       </div>
     </div>
     <% if (error) { %>
-      <div class="notification is-danger" style="max-width:1200px;margin:0 auto 1rem auto;"> <%= error %> </div>
+      <div class="notification is-danger" style="max-width:1200px;margin:0 auto 1.5rem auto;width:90vw;"> <%= error %> </div>
     <% } %>
-    <table class="articles-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Título</th>
-          <th>Conteúdo</th>
-          <th>Autor</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% if (articles.length === 0) { %>
-          <tr><td colspan="5" style="text-align:center;color:#b0b0b5;">Nenhum artigo cadastrado.</td></tr>
-        <% } else { %>
-          <% articles.forEach(function(article) { %>
-            <tr>
-              <td><%= article.id %></td>
-              <td><%= article.title %></td>
-              <td><%= article.content %></td>
-              <td><%= article.authorId %></td>
-              <td>
-                <form method="POST" action="/articles/<%= article.id %>/delete" style="display:inline;">
-                  <button class="remove-btn" type="submit">Remover</button>
+    <% if (articles.length === 0) { %>
+      <div class="articles-grid">
+        <div class="empty-state">
+          <i class="fas fa-file-alt" style="font-size:3rem;margin-bottom:1rem;opacity:0.3;"></i>
+          <p>Nenhum artigo cadastrado ainda.</p>
+          <p style="margin-top:0.5rem;font-size:0.9rem;">Comece criando seu primeiro artigo!</p>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="articles-grid">
+        <% articles.forEach(function(article, index) { %>
+          <div class="article-card" style="animation-delay: <%= index * 0.1 %>s;">
+            <div class="article-card-header">
+              <span class="article-id">#<%= article.id %></span>
+            </div>
+            <% if (article.imageUrl) { %>
+              <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;max-height:200px;">
+                <img src="<%= article.imageUrl %>" alt="<%= article.title %>" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'">
+              </div>
+            <% } %>
+            <h3 class="article-title"><%= article.title %></h3>
+            <p class="article-content"><%= article.content.length > 150 ? article.content.substring(0, 150) + '...' : article.content %></p>
+            <div class="article-footer">
+              <span class="article-author">
+                <i class="fas fa-user"></i>
+                Autor ID: <%= article.authorId %>
+              </span>
+              <div class="article-actions">
+                <a href="/articles/<%= article.id %>" class="button bulma-btn" style="padding:0.5rem 1rem;font-size:0.875rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
+                  <i class="fas fa-eye"></i>
+                  Ver Detalhes
+                </a>
+                <form method="POST" action="/articles/<%= article.id %>/delete" style="display:inline;" class="delete-form">
+                  <button class="remove-btn" type="button" data-article-id="<%= article.id %>" data-article-title="<%= article.title %>">
+                    <i class="fas fa-trash"></i>
+                    Remover
+                  </button>
                 </form>
-              </td>
-            </tr>
-          <% }); %>
-        <% } %>
-      </tbody>
-    </table>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
   </div>
+
+  <!-- Modal de Confirmação -->
+  <div id="deleteModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="margin:0;color:rgb(242,242,247);display:flex;align-items:center;gap:0.75rem;">
+          <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+          Confirmar Remoção
+        </h3>
+        <button class="modal-close" type="button" onclick="closeDeleteModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color:rgba(255,255,255,0.8);margin:0;line-height:1.6;">
+          Tem certeza que deseja remover o artigo <strong id="modalArticleTitle" style="color:rgb(65,181,255);"></strong>?
+        </p>
+        <p style="color:rgba(255,255,255,0.6);margin-top:1rem;font-size:0.9rem;">
+          Esta ação não pode ser desfeita.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="button bulma-btn" onclick="closeDeleteModal()" style="margin-right:0.75rem;">
+          <i class="fas fa-times"></i>
+          Cancelar
+        </button>
+        <form id="deleteForm" method="POST" style="display:inline;">
+          <button class="button bulma-btn bulma-btn-primary" type="submit" style="background:linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);border:none;">
+            <i class="fas fa-trash"></i>
+            Remover
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script>
+    // Função para abrir a modal
+    function openDeleteModal(articleId, articleTitle) {
+      const modal = document.getElementById('deleteModal');
+      const form = document.getElementById('deleteForm');
+      const titleSpan = document.getElementById('modalArticleTitle');
+      
+      form.action = `/articles/${articleId}/delete`;
+      titleSpan.textContent = `"${articleTitle}"`;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Função para fechar a modal
+    function closeDeleteModal() {
+      const modal = document.getElementById('deleteModal');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    // Adicionar event listeners aos botões de remover
+    document.addEventListener('DOMContentLoaded', function() {
+      const removeButtons = document.querySelectorAll('.remove-btn[type="button"]');
+      removeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const articleId = this.getAttribute('data-article-id');
+          const articleTitle = this.getAttribute('data-article-title');
+          openDeleteModal(articleId, articleTitle);
+        });
+      });
+
+      // Fechar modal ao clicar no overlay
+      const modal = document.getElementById('deleteModal');
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeDeleteModal();
+        }
+      });
+
+      // Fechar modal com ESC
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+          closeDeleteModal();
+        }
+      });
+    });
+  </script>
 </body>
 </html>

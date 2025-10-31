@@ -69,7 +69,7 @@ app.get('/articles', authMiddleware, async (req, res) => {
   }
 });
 
-// Busca de artigos por título
+// Busca de artigos por título (DEVE vir antes de /articles/:id)
 app.get('/articles/search', authMiddleware, async (req, res) => {
   const q = req.query.q || '';
   try {
@@ -82,20 +82,46 @@ app.get('/articles/search', authMiddleware, async (req, res) => {
   }
 });
 
-// Página de cadastro de artigo
+// Página de cadastro de artigo (DEVE vir antes de /articles/:id)
 app.get('/articles/new', authMiddleware, (req, res) => {
   res.render('new_article', { error: null });
 });
 
 app.post('/articles', authMiddleware, async (req, res) => {
   try {
-    const { title, content } = req.body;
-    await axios.post('http://localhost:3000/articles', { title, content }, {
+    const { title, content, imageUrl } = req.body;
+    const articleData = { title, content };
+    if (imageUrl && imageUrl.trim() !== '') {
+      articleData.imageUrl = imageUrl.trim();
+    }
+    await axios.post('http://localhost:3000/articles', articleData, {
       headers: { Authorization: `Bearer ${req.token}` }
     });
     res.redirect('/articles');
   } catch (err) {
     res.render('new_article', { error: 'Título e conteúdo são obrigatórios.' });
+  }
+});
+
+// Ver detalhes do artigo (rota com parâmetro deve vir POR ÚLTIMO)
+app.get('/articles/:id', authMiddleware, async (req, res) => {
+  try {
+    const articleId = req.params.id;
+    const response = await axios.get(`http://localhost:3000/articles/${articleId}`, {
+      headers: { Authorization: `Bearer ${req.token}` }
+    });
+    res.render('article_details', { article: response.data, error: null });
+  } catch (err) {
+    console.error('Erro ao buscar artigo:', err.message);
+    let errorMessage = 'Artigo não encontrado ou sem permissão.';
+    if (err.response) {
+      if (err.response.status === 404) {
+        errorMessage = 'Artigo não encontrado.';
+      } else if (err.response.status === 401 || err.response.status === 403) {
+        errorMessage = 'Sem permissão para visualizar este artigo.';
+      }
+    }
+    res.render('article_details', { article: null, error: errorMessage });
   }
 });
 
